@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интернет-магазин</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f0f0; margin: 20px; }
+        header { background: #280c64; color: white; padding: 15px; display: flex; justify-content: space-between; }
+        header button { background: #670dd6; color: white; border: none; padding: 10px; cursor: pointer; }
+        
+        .page { display: none; } 
+        .active { display: block; } 
+
+        .product-card { background: white; border: 8px solid grey; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .product-card img { width: 300px; height: 200px; object-fit: cover; }
+        .price { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><strong>Товары</strong></div>
+        <nav>
+            <button onclick="showPage('main')">Главная</button>
+            <button onclick="showPage('cart')">Корзина</button>
+        </nav>
+    </header>
+
+    <div id="main-page" class="page active">
+        <h2>Каталог товаров</h2>
+        <div id="products-list"></div>
+    </div>
+
+    <div id="cart-page" class="page">
+        <h2>Ваша корзина</h2>
+        <div id="cart-list"></div>
+        <hr>
+        <h3>Итого:<span id="cart-count">0</span> товаров на сумму <span id="cart-total">0</span> сом.</h3>
+        <button style="background: green; color: white; padding: 10px;" onclick="buyAction()">Купить</button>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
